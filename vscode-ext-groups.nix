@@ -14,6 +14,7 @@ let
     jdinhlife.gruvbox
     pkief.material-icon-theme
     teabyii.ayu
+    github.vscode-pull-request-github
   ];
 
   markdown-ext = with vsx; [
