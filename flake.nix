@@ -11,10 +11,12 @@
       url = "github:gj1118/helix";
       flake = false;
     };
+    mitos.url = "github:mitos-editor/mitos";
 
     nix-vscode-ext.inputs.nixpkgs.follows = "nixpkgs";
     nvf.inputs.nixpkgs.follows = "nixpkgs";
     wrappers.inputs.nixpkgs.follows = "nixpkgs";
+    mitos.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -26,6 +28,7 @@
       wrappers,
       nvf,
       helix-editor,
+      mitos,
       ...
     }:
     let
@@ -50,6 +53,10 @@
             my-helix = import ./helix {
               inherit wrappers;
               pkgs = final;
+            };
+            my-mitos = import ./mitos {
+              pkgs = final;
+              inherit (mitos.packages.${final.stdenv.hostPlatform.system}) mitos;
             };
             my-nvim =
               let
@@ -83,6 +90,7 @@
               my-antigravity
               my-nvim
               my-helix
+              my-mitos
               ;
             default = my-helix;
           };

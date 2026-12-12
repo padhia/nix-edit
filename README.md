@@ -10,3 +10,4 @@ Editor:
   - `cursor`
   - `antigravity`
 1. `nvim`: Neovim
+1. `mitos`: Mitos editor (`ms`)
