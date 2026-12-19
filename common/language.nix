@@ -1,4 +1,4 @@
-{ pkgs, kclLSP }:
+{ pkgs }:
 let
   inherit (pkgs.lib) getExe;
   python = {
@@ -98,7 +98,6 @@ let
       tab-width = 4;
       unit = "    ";
     };
-    language-servers = pkgs.lib.optional kclLSP "kcl-lsp";
     formatter = {
       command = "kcl-formatter";
       args = [ ];
