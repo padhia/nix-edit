@@ -3,8 +3,6 @@
 { pkgs }:
 
 let
-  kclLSP = pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.kcl-language-server;
-
   pkl-formatter = pkgs.writeShellScriptBin "pkl-formatter" ''
     ${pkgs.pkl}/bin/pkl format - || {
       code=$?
@@ -21,8 +19,6 @@ let
   '';
 in
 {
-  inherit kclLSP;
-
   languages = {
     language-server = {
       pyrefly = {
@@ -33,15 +29,9 @@ in
         command = "ruff";
         args = [ "server" ];
       };
-    }
-    // pkgs.lib.optionalAttrs kclLSP {
-      kcl-lsp = {
-        command = "kcl-language-server";
-        args = [ ];
-      };
     };
 
-    language = import ./language.nix { inherit pkgs kclLSP; };
+    language = import ./language.nix { inherit pkgs; };
   };
 
   # Settings with identical names in both editors.
@@ -69,6 +59,5 @@ in
     pkl-formatter
     pkgs.kcl
     kcl-formatter
-  ]
-  ++ pkgs.lib.optional kclLSP pkgs.kcl-language-server;
+  ];
 }
