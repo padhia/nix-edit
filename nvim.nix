@@ -85,18 +85,19 @@ let
     filetype.extension.k = "kcl";
 
     lsp.servers = {
-      pkl = {
-        enable = true;
-        cmd = [ (pkgs.lib.getExe pkgs.pkl-lsp) ];
-        filetypes = [
-          "pkl"
-          "pcf"
-        ];
-        root_markers = [
-          "PklProject"
-          ".git"
-        ];
-      };
+      # TODO: re-enable pkl-lsp once zig_0_16 (its build dependency) builds again
+      # pkl = {
+      #   enable = true;
+      #   cmd = [ (pkgs.lib.getExe pkgs.pkl-lsp) ];
+      #   filetypes = [
+      #     "pkl"
+      #     "pcf"
+      #   ];
+      #   root_markers = [
+      #     "PklProject"
+      #     ".git"
+      #   ];
+      # };
     };
 
     formatter.conform-nvim.setupOpts = {

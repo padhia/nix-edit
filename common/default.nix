@@ -55,7 +55,8 @@ in
     pkgs.metals
     pkgs.scalafmt
     pkgs.pyrefly
-    pkgs.pkl-lsp
+    # TODO: re-enable pkl-lsp once zig_0_16 (its build dependency) builds again
+    # pkgs.pkl-lsp
     pkl-formatter
     pkgs.kcl
     kcl-formatter

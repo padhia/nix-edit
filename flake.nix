@@ -11,12 +11,10 @@
       url = "github:gj1118/helix";
       flake = false;
     };
-    mitos.url = "github:mitos-editor/mitos";
 
     nix-vscode-ext.inputs.nixpkgs.follows = "nixpkgs";
     nvf.inputs.nixpkgs.follows = "nixpkgs";
     wrappers.inputs.nixpkgs.follows = "nixpkgs";
-    mitos.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -28,7 +26,6 @@
       wrappers,
       nvf,
       helix-editor,
-      mitos,
       ...
     }:
     let
@@ -37,15 +34,6 @@
       overlays.default =
         let
           my-overlay = final: prev: {
-            helix-unwrapped = prev.helix-unwrapped.overrideAttrs (old: {
-              src = helix-editor;
-              cargoDeps = final.rustPlatform.importCargoLock {
-                lockFile = "${helix-editor}/Cargo.lock";
-              };
-              passthru = (old.passthru or { }) // {
-                inherit (old) src;
-              };
-            });
             my-codium = final.callPackage ./code.nix { pkgName = "vscodium"; };
             my-vscode = final.callPackage ./code.nix { pkgName = "vscode"; };
             my-cursor = final.callPackage ./code.nix { pkgName = "code-cursor"; };
@@ -56,7 +44,9 @@
             };
             my-mitos = import ./mitos {
               pkgs = final;
-              inherit (mitos.packages.${final.stdenv.hostPlatform.system}) mitos;
+              mitos = final.callPackage ./mitos/package.nix {
+                mitos-unwrapped = final.callPackage ./mitos/unwrapped.nix { };
+              };
             };
             my-nvim =
               let

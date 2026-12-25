@@ -76,7 +76,8 @@ let
     file-types = [ "pkl" ];
     comment-token = "//";
     scope = "source.pkl";
-    language-servers = [ "pkl-lsp" ];
+    # TODO: re-enable pkl-lsp once zig_0_16 (its build dependency) builds again
+    # language-servers = [ "pkl-lsp" ];
     indent = {
       tab-width = 2;
       unit = "  ";
