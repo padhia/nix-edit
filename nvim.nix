@@ -43,9 +43,14 @@ let
 
     theme = {
       enable = true;
-      name = "gruvbox";
-      style = "dark";
-      transparent = false;
+      default = "gruvbox";
+      themes.gruvbox = {
+        enable = true;
+        setupOpts = {
+          style = "dark";
+          transparent_mode = false;
+        };
+      };
     };
 
     languages = {
@@ -83,22 +88,6 @@ let
     };
 
     filetype.extension.k = "kcl";
-
-    lsp.servers = {
-      # TODO: re-enable pkl-lsp once zig_0_16 (its build dependency) builds again
-      # pkl = {
-      #   enable = true;
-      #   cmd = [ (pkgs.lib.getExe pkgs.pkl-lsp) ];
-      #   filetypes = [
-      #     "pkl"
-      #     "pcf"
-      #   ];
-      #   root_markers = [
-      #     "PklProject"
-      #     ".git"
-      #   ];
-      # };
-    };
 
     formatter.conform-nvim.setupOpts = {
       formatters_by_ft = {
