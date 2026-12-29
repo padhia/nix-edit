@@ -105,6 +105,22 @@ let
     };
     auto-format = true;
   };
+
+  blood = {
+    name = "blood";
+    scope = "source.blood";
+    file-types = [ "blood" ];
+    roots = [
+      "workspace.blood"
+      "package.blood"
+    ];
+    comment-token = "//";
+    indent = {
+      tab-width = 4;
+      unit = "    ";
+    };
+    language-servers = [ "blood" ];
+  };
 in
 [
   python
@@ -113,4 +129,5 @@ in
   scala
   pkl
   kcl
+  blood
 ]

@@ -16,6 +16,8 @@ let
   };
 
   kclGrammar = pkgs.vimPlugins.nvim-treesitter-parsers.kcl.origGrammar;
+  blood = import ../common/blood.nix { inherit pkgs; };
+  bloodGrammar = blood.grammar;
 
   extraFiles = [
     {
@@ -26,17 +28,33 @@ let
       name = "runtime/queries/kcl/highlights.scm";
       file.path = "${kclGrammar.src}/queries/highlights.scm";
     }
+    {
+      name = "runtime/grammars/blood.so";
+      file.path = "${bloodGrammar}/parser";
+    }
+    {
+      name = "runtime/queries/blood/highlights.scm";
+      file.path = "${bloodGrammar.src}/queries/highlights.scm";
+    }
+    {
+      name = "runtime/queries/blood/indents.scm";
+      file.path = "${bloodGrammar.src}/queries/indents.scm";
+    }
   ]
   # The fork loads .dylib on Darwin, but Nixpkgs still packages .so grammars.
   ++ pkgs.lib.optionals isDarwin (
     pkgs.lib.mapAttrsToList (_: grammar: {
       name = "runtime/grammars/${grammar.language}.dylib";
       file.path = "${pkgs.helix.runtime}/grammars/${grammar.language}.so";
-    }) (pkgs.lib.filterAttrs (_: grammar: grammar.language != "kcl") pkgs.helix.tree-sitter-grammars)
+    }) (pkgs.lib.filterAttrs (_: grammar: !builtins.elem grammar.language [ "kcl" "blood" ]) pkgs.helix.tree-sitter-grammars)
     ++ [
       {
         name = "runtime/grammars/kcl.dylib";
         file.path = "${kclGrammar}/parser";
+      }
+      {
+        name = "runtime/grammars/blood.dylib";
+        file.path = "${bloodGrammar}/parser";
       }
     ]
   );

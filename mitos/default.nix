@@ -2,6 +2,8 @@
 
 let
   common = import ../common { inherit pkgs; };
+  blood = import ../common/blood.nix { inherit pkgs; };
+  ext = pkgs.stdenv.hostPlatform.extensions.sharedLibrary;
   toml = pkgs.formats.toml { };
 
   # Mitos renamed or relocated several helix settings.
@@ -25,6 +27,18 @@ let
     {
       name = "languages.toml";
       path = toml.generate "languages.toml" common.languages;
+    }
+    {
+      name = "runtime/grammars/blood${ext}";
+      path = "${blood.grammar}/parser";
+    }
+    {
+      name = "runtime/queries/blood/highlights.scm";
+      path = "${blood.grammar.src}/queries/highlights.scm";
+    }
+    {
+      name = "runtime/queries/blood/indents.scm";
+      path = "${blood.grammar.src}/queries/indents.scm";
     }
   ];
 in

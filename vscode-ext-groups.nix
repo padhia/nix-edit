@@ -5,6 +5,7 @@
 
 let
   inherit (pkgs) lib;
+  blood = import ./common/blood.nix { inherit pkgs; };
   mkt = pkgs.nix-vscode-extensions.vscode-marketplace;
   vsx = pkgs.nix-vscode-extensions.open-vsx;
 
@@ -57,6 +58,7 @@ let
   ];
 
   misc-ext = with vsx; [
+    blood.vscodeExtension
     mkt.luggage66.awk
     kcl.kcl-vscode-extension
     nefrob.vscode-just-syntax

@@ -1,5 +1,6 @@
 { pkgs, ... }:
 let
+  blood = import ./common/blood.nix { inherit pkgs; };
   vim = {
     viAlias = true;
     vimAlias = true;
@@ -24,11 +25,16 @@ let
     visuals.indent-blankline.enable = true;
     visuals.rainbow-delimiters.enable = true;
 
-    extraPlugins.ayu-vim = {
-      package = pkgs.vimPlugins.ayu-vim;
-      setup = ''
-        vim.g.ayucolor = "mirage"
-      '';
+    extraPlugins = {
+      ayu-vim = {
+        package = pkgs.vimPlugins.ayu-vim;
+        setup = ''
+          vim.g.ayucolor = "mirage"
+        '';
+      };
+      blood-nvim = {
+        package = blood.nvimPlugin;
+      };
     };
 
     keymaps = [
@@ -89,6 +95,22 @@ let
 
     filetype.extension.k = "kcl";
 
+    lsp.servers = {
+      blood = {
+        enable = true;
+        cmd = [
+          "blood"
+          "lsp"
+        ];
+        filetypes = [ "blood" ];
+        root_markers = [
+          "workspace.blood"
+          "package.blood"
+          ".git"
+        ];
+      };
+    };
+
     formatter.conform-nvim.setupOpts = {
       formatters_by_ft = {
         kcl = [ "kcl" ];
@@ -100,10 +122,26 @@ let
       };
     };
 
-    treesitter.grammars = with pkgs.vimPlugins.nvim-treesitter-parsers; [
-      pkl
-      kcl
-    ];
+    treesitter.grammars =
+      (with pkgs.vimPlugins.nvim-treesitter-parsers; [
+        pkl
+        kcl
+      ])
+      ++ [
+        (pkgs.vimPlugins.nvim-treesitter.grammarToPlugin blood.grammar)
+      ];
+
+    luaConfigRC.blood = ''
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "blood",
+        callback = function()
+          vim.treesitter.start()
+          vim.wo[0][0].foldmethod = "expr"
+          vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+          vim.wo[0][0].foldlevel = 99
+        end,
+      })
+    '';
   };
 in
 {

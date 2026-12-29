@@ -29,6 +29,10 @@ in
         command = "ruff";
         args = [ "server" ];
       };
+      blood = {
+        command = "blood";
+        args = [ "lsp" ];
+      };
     };
 
     language = import ./language.nix { inherit pkgs; };
